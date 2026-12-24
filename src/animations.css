@@ -1,0 +1,64 @@
+.scroll-progress{position:fixed;inset:0 0 auto;height:3px;transform-origin:0 50%;background:linear-gradient(90deg,var(--accent),var(--cyan));z-index:40}
+.cursor-glow{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(420px circle at var(--x,-999px) var(--y,-999px),rgba(115,216,223,.09),transparent 70%)}
+.letter{display:inline-block;font-style:normal}
+.role-word{display:inline-block}
+.magnetic{display:inline-flex}
+.tilt{display:grid;min-width:0}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:18px 0;white-space:nowrap}
+.marquee>div{display:flex;width:max-content;animation:slide 30s linear infinite}
+.marquee:hover>div{animation-play-state:paused}
+.marquee span{font:500 14px "DM Mono",monospace;color:var(--muted)}
+.marquee b{color:var(--accent);margin:0 28px}
+@keyframes slide{to{transform:translateX(-50%)}}
+.orbit-one{animation:spin 18s linear infinite}
+.orbit-two{animation:spin 26s linear infinite reverse}
+@keyframes spin{to{rotate:360deg}}
+.floating-chip{animation:bob 4s ease-in-out infinite}
+.chip-code{animation-delay:-2s}
+@keyframes bob{50%{translate:0 -12px}}
+.visual-bars i{transform-origin:bottom;animation:bars 1.6s ease-in-out infinite alternate}
+.visual-bars i:nth-child(even){animation-delay:-.8s}
+.visual-bars i:nth-child(3n){animation-delay:-1.2s}
+@keyframes bars{from{scale:1 .35}}
+.pipeline-arrow{animation:bob 1.4s ease-in-out infinite}
+.prompt-line.active,.skeleton-row,.receipt-row{position:relative;overflow:hidden}
+.prompt-line.active::after,.skeleton-row::after,.receipt-row::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(169,243,107,.22),transparent);translate:-100% 0;animation:sweep 2.4s infinite}
+@keyframes sweep{60%,to{translate:100% 0}}
+.erp-grid>div{animation:light 6s infinite}
+.erp-grid>div:nth-child(2){animation-delay:1s}.erp-grid>div:nth-child(3){animation-delay:2s}.erp-grid>div:nth-child(4){animation-delay:3s}.erp-grid>div:nth-child(5){animation-delay:4s}.erp-grid>div:nth-child(6){animation-delay:5s}
+@keyframes light{8%{box-shadow:inset 0 0 0 1px var(--accent),0 0 18px rgba(169,243,107,.2)}20%{box-shadow:none}}
+.inventory-grid .green{animation:blink 1.8s ease-in-out infinite}
+@keyframes blink{50%{opacity:.4}}
+@supports (animation-timeline:view()){
+  .timeline::before{transform-origin:top;animation:draw linear both;animation-timeline:view();animation-range:entry 10% cover 55%}
+}
+@keyframes draw{from{scale:1 0}}
+@media(prefers-reduced-motion:reduce){.cursor-glow{display:none}.marquee>div,.orbit,.floating-chip,.visual-bars i,.pipeline-arrow,.erp-grid>div,.timeline::before,.prompt-line::after,.skeleton-row::after,.receipt-row::after{animation:none!important}}
+.orbit::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+.carousel{display:flex;align-items:center;gap:10px;padding-top:20px!important;padding-bottom:20px!important}
+.carousel>button{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:#fff;cursor:pointer}
+.track{display:flex;gap:14px;overflow-x:auto;padding:14px 4px;cursor:grab;user-select:none;scrollbar-width:thin;min-width:0}
+.tool-card{flex:none;width:140px;height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;font-size:12px;text-align:center;padding:10px}
+.tool-card:hover{border-color:var(--accent);box-shadow:0 10px 30px rgba(169,243,107,.15)}
+.logo-tile{width:58px;height:58px;display:grid;place-items:center;background:#fff;border-radius:12px;color:#111520}
+.logo-tile img{width:40px;height:40px;object-fit:contain}
+.skill-tags button{font:inherit;font-size:11px;color:inherit;background:transparent;border:1px solid var(--line);padding:6px 9px;cursor:pointer}
+.skill-tags button.on{border-color:var(--accent);color:var(--accent)}
+.tool-detail{min-height:60px;font-size:12px;line-height:1.6;color:var(--muted)}
+.tool-detail b{color:#fff;display:block}
+.portrait-photo{position:relative;width:min(350px,76%);aspect-ratio:1;z-index:2;border-radius:50%;object-fit:cover;clip-path:circle(49.5%);filter:drop-shadow(0 20px 40px #000)}
+.contact-form{display:grid;gap:12px;max-width:480px;margin:0 auto 34px;text-align:left}
+.contact-form input,.contact-form textarea{font:inherit;font-size:14px;background:var(--panel);color:#fff;border:1px solid var(--line);padding:13px;resize:vertical}
+.contact-form input:focus,.contact-form textarea:focus{outline:2px solid var(--accent)}
+.contact-form .button{justify-content:center;border:0;cursor:pointer}
+.contact-form p{margin:0;min-height:18px;font-size:12px;color:var(--accent)}
+@media(max-width:650px){.carousel>button{display:none}}
+.track{scrollbar-width:none;position:relative;scroll-behavior:auto}
+.track::-webkit-scrollbar{display:none}
+button.tool-card{font:inherit;font-size:12px;color:inherit;cursor:pointer}
+.tool-card.on{border-color:var(--accent);box-shadow:0 10px 30px rgba(169,243,107,.25)}
+.tool-info{min-height:64px;text-align:center;font-size:14px;color:var(--muted);margin-top:0}
+.tool-info b{display:block;color:var(--accent);margin-bottom:4px}
+.skill-tags button{white-space:nowrap}
+.skill-card:last-child:nth-child(4n+1){grid-column:1/-1}
+html{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
