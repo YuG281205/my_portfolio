@@ -174,7 +174,7 @@ function App() {
         <ToolCarousel items={skillGroups.flatMap((g) => g.skills)} />
 
         <section className="section-wrap about-section" id="about">
-          <SectionHeading eyebrow="01 / A LITTLE ABOUT ME" title="Curiosity into<br/>working software." note="A developer focused on learning deeply and building things that solve real problems."/>
+          <SectionHeading eyebrow="01 / A LITTLE ABOUT ME" title="Curiosity into working software." note="A developer focused on learning deeply and building things that solve real problems."/>
           <div className="about-content">
             <div className="about-main">
               <p className="about-lead">I'm a Computer Science student and aspiring <span>Generative AI Engineer</span> who enjoys turning ideas into useful applications.</p>
